@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#2ea44f" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-title" content="BMP" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23FFCC00'/%3E%3Crect x='4' y='4' width='24' height='24' fill='%230B0B0B'/%3E%3Cpath d='M10 16h11m-5-5 5 5-5 5' stroke='%23fff' stroke-width='2.6' fill='none' stroke-linecap='square'/%3E%3C/svg%3E" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <!-- 꾸미기 글꼴은 화면을 막지 않게 나중에 -->
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gaegu:wght@400;700&family=Gowun+Batang&family=Jua&family=Nanum+Pen+Script&display=swap" media="print" onload="this.media='all'" />
+    <style>
+      #boot { position: fixed; inset: 0; display: grid; place-items: center; background: #fbfaf6; color: #222; font-family: system-ui, -apple-system, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif; z-index: 9999; }
+      @media (prefers-color-scheme: dark) { #boot { background: #151513; color: #eee; } }
+      #boot .b { display: grid; justify-items: center; gap: 14px; }
+      #boot .logo { width: 56px; height: 56px; background: #FFCC00; display: grid; place-items: center; animation: bootpulse 1.4s ease-in-out infinite; }
+      #boot .logo i { width: 42px; height: 42px; background: #0B0B0B; display: grid; place-items: center; color: #fff; font: 800 22px/1 system-ui, sans-serif; font-style: normal; }
+      #boot .bar { width: 160px; height: 4px; border-radius: 4px; background: rgba(46,164,79,.18); overflow: hidden; position: relative; }
+      #boot .bar::after { content: ""; position: absolute; top: 0; bottom: 0; width: 40%; border-radius: 4px; background: #2ea44f; animation: bootbar 1.1s cubic-bezier(.45,0,.55,1) infinite; }
+      #boot .t { font-size: 14px; opacity: .75; }
+      #boot .slow { font-size: 12.5px; opacity: 0; transition: opacity .4s; max-width: 260px; text-align: center; line-height: 1.5; }
+      #boot.late .slow { opacity: .6; }
+      @keyframes bootbar { from { left: -40%; } to { left: 100%; } }
+      @keyframes bootpulse { 50% { transform: scale(.94); } }
+      @media (prefers-reduced-motion: reduce) { #boot .logo, #boot .bar::after { animation: none; } }
+    </style>
+    <title>BMP</title>
+  </head>
+  <body>
+    <div id="root"></div>
+    <!-- 첫 화면: 스크립트를 받는 동안 보이고, 앱이 뜨면 main.tsx 가 지운다 -->
+    <div id="boot" role="progressbar" aria-label="BMP 여는 중" aria-busy="true">
+      <div class="b"><div class="logo"><i>›</i></div><div class="t">BMP 여는 중</div><div class="bar"></div><div class="slow">처음 열 때는 화면 파일을 받느라 조금 걸립니다. 다음부터는 바로 열립니다.</div></div>
+    </div>
+    <script>
+      setTimeout(function(){var b=document.getElementById("boot");if(b)b.className="late";},2500);
+      // 화면 파일을 못 받았거나(네트워크·서버 꺼짐) 20초가 지나도 앱이 안 뜨면 안내와 다시 열기 단추
+      (function(){function fail(msg){var b=document.getElementById("boot");if(!b||window.__bmpUp)return;b.setAttribute("aria-busy","false");b.querySelector(".b").innerHTML='<div class="logo"><i>!</i></div><div class="t">'+msg+'</div><button type="button" onclick="location.reload()" style="font:inherit;padding:8px 18px;border:2px solid currentColor;background:transparent;color:inherit;cursor:pointer">다시 열기</button>';}
+      window.addEventListener("error",function(e){var t=e.target;if(t&&t.tagName==="SCRIPT")fail("화면 파일을 받지 못했습니다 — PC 의 BMP 가 켜져 있는지 확인하세요");},true);
+      setTimeout(function(){fail("열리는 데 너무 오래 걸립니다 — 연결을 확인하고 다시 열어 주세요");},20000);})();
+    </script>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

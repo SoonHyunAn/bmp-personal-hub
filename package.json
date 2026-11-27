@@ -1,0 +1,12 @@
+{
+  "name": "bmp",
+  "private": true,
+  "version": "0.1.0",
+  "workspaces": ["app/server", "app/web"],
+  "scripts": {
+    "dev": "npm run dev -w app/server & npm run dev -w app/web",
+    "build": "npm run build -w app/web && npm run build -w app/server",
+    "start": "npm run start -w app/server",
+    "typecheck": "npm run typecheck -w app/server && npm run typecheck -w app/web"
+  }
+}
