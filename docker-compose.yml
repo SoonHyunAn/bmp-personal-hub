@@ -1,0 +1,15 @@
+# 실행: docker compose up -d --build   →   http://127.0.0.1:4800
+services:
+  bmp:
+    build:
+      context: .
+      dockerfile: docker/Dockerfile
+    image: bmp:local
+    container_name: bmp
+    ports:
+      - "127.0.0.1:4800:4800"   # 이 PC 에서만 접속
+    volumes:
+      - bmp-data:/data           # DB·암호화 키·휴지통
+    restart: unless-stopped
+volumes:
+  bmp-data:
